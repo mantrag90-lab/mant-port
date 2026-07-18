@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { GoogleGenAI } from '@google/genai'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
-const suggestions = ['What are Mantra’s skills?', 'Tell me about her projects', 'What is Mantra studying?', 'How can I connect with Mantra?']
-const welcomeMessage = { id: 'welcome', role: 'assistant', text: 'Hi! I’m Mantra’s portfolio assistant. Ask me about her skills, projects, education, or experience.' }
+const suggestions = ['What are Mantra’s skills?', 'Tell me about his projects', 'What is Mantra studying?', 'How can I connect with Mantra?']
+const welcomeMessage = { id: 'welcome', role: 'assistant', text: 'Hi! I’m Mantra’s portfolio assistant. Ask me about his skills, projects, education, or experience.' }
 
 function TypingIndicator() {
   return <div className="flex w-fit items-center gap-1 rounded-2xl rounded-bl-md border border-white/10 bg-slate-800/80 px-4 py-3" aria-label="Assistant is typing"><span className="chat-dot" /><span className="chat-dot [animation-delay:150ms]" /><span className="chat-dot [animation-delay:300ms]" /></div>
