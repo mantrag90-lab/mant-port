@@ -1,0 +1,31 @@
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { useOutletContext } from 'react-router-dom'
+
+const initialForm = { name: '', email: '', message: '', website: '' }
+
+export default function Contact() {
+  const { isDark } = useOutletContext()
+  const [form, setForm] = useState(initialForm)
+  const [status, setStatus] = useState('idle')
+  const [feedback, setFeedback] = useState('')
+  const fieldClass = `peer mt-2 w-full rounded-xl border px-4 py-3 outline-none transition duration-200 placeholder:text-slate-500 focus:-translate-y-0.5 focus:border-orange-400 focus:ring-4 focus:ring-orange-500/10 ${isDark ? 'border-slate-700 bg-slate-950/80 text-white' : 'border-slate-300 bg-white text-slate-900'}`
+  const updateField = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }))
+  const submit = async (event) => {
+    event.preventDefault()
+    if (status === 'sending') return
+    setStatus('sending'); setFeedback('')
+    try {
+      const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+      const text = await response.text()
+      let result = {}
+      try { result = text ? JSON.parse(text) : {} } catch { result = {} }
+      if (!response.ok) {
+        const fallback = response.status === 404 ? 'Contact API is unavailable. Run this project with Vercel dev locally, or deploy it to Vercel.' : 'Unable to send your message right now. Please try again.'
+        throw new Error(result.error || fallback)
+      }
+      setForm(initialForm); setFeedback('Thank you — your message has been sent to Mantra.'); setStatus('success')
+    } catch (error) { setFeedback(error.message || 'Unable to send your message right now. Please try again.'); setStatus('error') }
+  }
+  return <section className="relative overflow-hidden px-6 py-20"><div className="contact-orb contact-orb-one" /><div className="contact-orb contact-orb-two" /><div className="relative mx-auto max-w-6xl"><div className="mb-10 text-center"><p className="text-sm font-semibold uppercase tracking-[.22em] text-orange-400">Start a conversation</p><h1 className="mt-3 text-4xl font-black sm:text-5xl">Let&apos;s create something <span className="text-gradient">remarkable.</span></h1><p className="mx-auto mt-4 max-w-2xl leading-7 text-slate-400">Whether it&apos;s a project, an opportunity, or an idea worth exploring, I&apos;d love to hear from you.</p></div><div className="grid overflow-hidden rounded-[2rem] border border-slate-800 bg-slate-900/80 shadow-2xl shadow-black/30 lg:grid-cols-[.85fr_1.15fr]"><aside className="relative overflow-hidden bg-gradient-to-br from-orange-600 via-orange-600 to-rose-600 p-8 text-white sm:p-12"><div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" /><p className="relative text-sm font-semibold uppercase tracking-[.2em] text-orange-100">Connect with me</p><h2 className="relative mt-5 text-3xl font-bold">Good work starts with a good conversation.</h2><p className="relative mt-5 leading-7 text-orange-50">Send a message directly to my inbox. I&apos;ll read it and respond as soon as possible.</p><div className="relative mt-10 space-y-4"><a className="contact-social" href="https://www.linkedin.com/in/mantragupta/" target="_blank" rel="noreferrer"><span>in</span> LinkedIn</a><a className="contact-social" href="https://www.instagram.com/mantra_gupta/" target="_blank" rel="noreferrer"><span>◎</span> Instagram</a><a className="contact-social" href="/mantra-gupta-resume.pdf" download><span>↓</span> Download résumé</a></div><p className="relative mt-12 text-sm text-orange-100/80">Based in Bhopal, India · Open to opportunities</p></aside><form onSubmit={submit} className="p-8 sm:p-12"><div className="grid gap-5 sm:grid-cols-2"><label className="text-sm font-medium text-slate-200">Your name<input required maxLength="100" value={form.name} onChange={updateField} name="name" placeholder="Your name" className={fieldClass} /></label><label className="text-sm font-medium text-slate-200">Email address<input required type="email" maxLength="254" value={form.email} onChange={updateField} name="email" placeholder="you@example.com" className={fieldClass} /></label></div><label className="mt-5 block text-sm font-medium text-slate-200">How can I help?<textarea required maxLength="5000" value={form.message} onChange={updateField} name="message" rows="7" placeholder="Share a project, opportunity, or idea..." className={fieldClass} /></label><div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" tabIndex="-1" autoComplete="off" value={form.website} onChange={updateField} name="website" /></div><div className="mt-6 flex flex-wrap items-center justify-between gap-4"><p className="text-xs text-slate-500">Your message is sent securely and never shared.</p><motion.button whileHover={status === 'sending' ? {} : { y: -2, boxShadow: '0 12px 28px rgba(234,88,12,.3)' }} whileTap={status === 'sending' ? {} : { scale: .97 }} disabled={status === 'sending'} type="submit" className="inline-flex min-w-40 items-center justify-center gap-2 rounded-xl bg-orange-600 px-5 py-3 font-semibold text-white transition hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-70">{status === 'sending' && <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />}{status === 'sending' ? 'Sending...' : 'Send message →'}</motion.button></div></form></div></div><AnimatePresence>{(status === 'success' || status === 'error') && <motion.div role="status" initial={{ opacity: 0, y: 20, scale: .95 }} animate={status === 'error' ? { opacity: 1, y: 0, scale: 1, x: [0, -6, 6, -3, 0] } : { opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} className={`fixed bottom-6 left-1/2 z-[80] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 rounded-2xl border px-5 py-4 shadow-2xl ${status === 'success' ? 'border-emerald-500/30 bg-emerald-950 text-emerald-100' : 'border-red-500/30 bg-red-950 text-red-100'}`}><strong>{status === 'success' ? 'Message sent' : 'Message not sent'}</strong><p className="mt-1 text-sm opacity-90">{feedback}</p></motion.div>}</AnimatePresence></section>
+}

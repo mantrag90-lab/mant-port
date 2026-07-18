@@ -1,0 +1,31 @@
+import { motion } from 'framer-motion'
+import { useOutletContext } from 'react-router-dom'
+import speakingPhoto from '../../assets/photos/IMG_20260122_162352_783_transcpr.jpg'
+import Reveal from '../ui/Reveal'
+import TiltCard from '../ui/TiltCard'
+
+const education = [
+  ['2025 — 2029', 'B.Tech — Computer Science Engineering (Data Science)', 'SOIT, RGPV University, Bhopal', 'Current SGPA: 8.0'],
+  ['2024', 'Class XII (CBSE)', 'Takshila Public School, Bhopal', '82%'],
+  ['2022', 'Class X (CBSE)', 'St. Joseph’s Co-Ed School, Bhopal', '87%'],
+]
+const projects = [
+  ['Personal portfolio', 'Designed and built a personal portfolio website with HTML, CSS, and JavaScript.', ['HTML', 'CSS', 'JavaScript']],
+  ['Twitter-inspired UI', 'Created a responsive social-media interface with Tailwind CSS and thoughtful component styling.', ['Tailwind CSS', 'UI Design']],
+  ['Productivity apps', 'Built To-Do List and Password Manager applications with React and Tailwind CSS.', ['React', 'Tailwind CSS']],
+  ['Backend foundations', 'Practicing server-side fundamentals and data persistence with Node.js and MongoDB.', ['Node.js', 'MongoDB']],
+]
+
+export default function About() {
+  const { isDark } = useOutletContext()
+  const card = 'border border-slate-800 bg-slate-900/70 text-slate-300 shadow-xl shadow-black/10'
+  return <section className="mx-auto max-w-6xl px-6 py-20">
+    <Reveal><div className="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-start"><div className="lg:sticky lg:top-28"><div className="image-stage"><motion.img whileHover={{ scale: 1.04, rotate: .5 }} transition={{ type: 'spring', stiffness: 220, damping: 20 }} src={speakingPhoto} alt="Mantra Gupta speaking at a technical event" className="h-[34rem] w-full rounded-3xl object-cover object-center shadow-2xl" /></div><p className="mt-4 text-center text-sm text-slate-500">Sharing ideas, learning in public, and building community.</p></div><div><p className="text-sm font-semibold uppercase tracking-[.2em] text-orange-500">More about me</p><h1 className="mt-4 text-4xl font-bold sm:text-5xl">A builder who believes learning is a lifelong advantage.</h1><p className="mt-7 text-lg leading-8 text-slate-300">I’m Mantra Gupta, pursuing Computer Science Engineering with a focus on Data Science. I’m drawn to technology because it turns curiosity into useful solutions — whether through intelligent systems, well-designed interfaces, or strong communities.</p><TiltCard className={`mt-8 rounded-2xl p-7 ${card}`}><p className="text-sm font-semibold uppercase tracking-[.2em] text-orange-500">Google Gemini Student Ambassador</p><p className="mt-3 leading-7">I create technical content, organize community activities, and help fellow students explore Google AI tools with confidence and curiosity.</p></TiltCard><div className={`mt-5 rounded-2xl border p-7 ${card}`}><h2 className="text-xl font-bold text-white">Beyond the screen</h2><p className="mt-3 leading-7">Public speaking, debate, badminton, swimming, and writing have strengthened my communication, leadership, and time-management skills. I bring that same energy to every project and team I join.</p></div></div></div></Reveal>
+
+    <section className="mt-28"><Reveal><p className="text-sm font-semibold uppercase tracking-[.2em] text-cyan-400">Education</p><h2 className="mt-3 text-4xl font-bold">The foundation behind the work.</h2></Reveal><div className="relative mt-10 space-y-5 border-l border-orange-500/40 pl-7">{education.map(([year, degree, school, score], index) => <Reveal key={degree} delay={index * .1}><TiltCard className={`relative rounded-2xl p-6 ${card}`}><span className="absolute -left-[2.48rem] top-8 h-4 w-4 rounded-full border-4 border-slate-950 bg-orange-500" /><div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"><div><p className="font-semibold text-orange-400">{year}</p><h3 className="mt-2 text-xl font-bold text-white">{degree}</h3><p className="mt-2 text-slate-400">{school}</p></div><span className="w-fit rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-sm font-semibold text-cyan-300">{score}</span></div></TiltCard></Reveal>)}</div></section>
+
+    <section className="mt-28"><Reveal><p className="text-sm font-semibold uppercase tracking-[.2em] text-orange-500">Experience</p><h2 className="mt-3 text-4xl font-bold">Self-directed projects, real momentum.</h2><p className="mt-4 max-w-2xl leading-7 text-slate-400">A practical learning path that connects front-end development with backend fundamentals and the discipline of shipping working ideas.</p></Reveal><div className="mt-10 grid gap-5 md:grid-cols-2">{projects.map(([title, description, stack], index) => <Reveal key={title} delay={index * .08}><TiltCard className={`h-full rounded-2xl p-7 ${card}`}><p className="text-sm font-bold text-orange-400">0{index + 1}</p><h3 className="mt-5 text-xl font-bold text-white">{title}</h3><p className="mt-3 leading-7">{description}</p><div className="mt-6 flex flex-wrap gap-2">{stack.map((item) => <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-cyan-300" key={item}>{item}</span>)}</div></TiltCard></Reveal>)}</div></section>
+
+    <section className="mt-28"><Reveal><div className="rounded-3xl border border-slate-800 bg-gradient-to-r from-slate-900 via-slate-900 to-orange-950/40 p-8 sm:p-12"><p className="text-sm font-semibold uppercase tracking-[.2em] text-orange-400">Outside the classroom</p><h2 className="mt-3 text-3xl font-bold">Competition and collaboration shape how I think.</h2><div className="mt-7 grid gap-4 sm:grid-cols-2"><p className="rounded-xl bg-white/5 p-4 text-slate-300">Active Persona Club member, contributing to collaborative discussions and peer learning.</p><p className="rounded-xl bg-white/5 p-4 text-slate-300">Case-based and data-visualization competitions that develop analytical thinking and communication.</p><p className="rounded-xl bg-white/5 p-4 text-slate-300">Hackathons and coding challenges that push problem-solving, teamwork, and execution.</p><p className="rounded-xl bg-white/5 p-4 text-slate-300">Public speaking and debate practice that makes technical ideas easier to communicate.</p></div></div></Reveal></section>
+  </section>
+}
